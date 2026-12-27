@@ -1,0 +1,61 @@
+name: Refresh public profile
+
+on:
+  push:
+    paths:
+      - .github/workflows/refresh.yml
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Preview only, without committing
+        type: boolean
+        default: true
+
+permissions: {}
+concurrency:
+  group: public-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: >-
+      github.repository == 'noobosaurus-r3x/noobosaurus-r3x' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the profile
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test offline
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Read public sources
+        id: read
+        run: |
+          rc=0
+          PROFILE_RENDER_JS=1 python3 -B scripts/refresh.py --live || rc=$?
+          if [ "$rc" != 0 ] && [ "$rc" != 2 ]; then exit "$rc"; fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          python3 -B scripts/refresh.py --check
+          git diff --stat
+      - name: Commit only the profile outputs
+        if: >-
+          github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
+        run: |
+          git add -- README.md data/yeswehack.json data/articles.json \
+            assets/yeswehack-light.svg assets/yeswehack-dark.svg \
+            assets/yeswehack-mobile-light.svg assets/yeswehack-mobile-dark.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update public activity and writing'
+          git push origin "HEAD:$GITHUB_REF"
+      - name: Flag incomplete refresh
+        if: steps.read.outputs.rc == '2'
+        run: |
+          echo '::error::A source failed validation. Its previous data was preserved.'
+          exit 1
