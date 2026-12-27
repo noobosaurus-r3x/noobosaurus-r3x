@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "cve-2026-3840-kedro-path-traversal",
+    "date": "2026-05-07",
+    "title": "CVE-2026-3840 : Path Traversal dans Kedro"
+  },
+  {
+    "slug": "tada-list",
+    "date": "2026-03-10",
+    "title": "La Ta-Da List : Arrête de te flageller avec ta to-do"
+  },
+  {
+    "slug": "idor-partie-1",
+    "date": "2026-02-07",
+    "title": "IDOR : La méthode qui marche"
+  },
+  {
+    "slug": "idor-partie-2",
+    "date": "2026-02-07",
+    "title": "IDOR : Les conneries à éviter"
+  },
+  {
+    "slug": "idor-partie-3",
+    "date": "2026-02-07",
+    "title": "IDOR : Les trucs que presque personne explique"
+  }
+]
