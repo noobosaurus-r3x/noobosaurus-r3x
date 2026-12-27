@@ -1,0 +1,7 @@
+{
+  "cve-2026-3840-kedro-path-traversal": "Path traversal in Kedro’s dataset versioning",
+  "tada-list": "The Ta-Da List, a kinder take on the to-do list",
+  "idor-partie-1": "A practical approach",
+  "idor-partie-2": "Common mistakes",
+  "idor-partie-3": "Overlooked details"
+}
