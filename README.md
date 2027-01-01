@@ -7,7 +7,7 @@ I test web applications and APIs, teach security in France, and write about my r
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/yeswehack-mobile-dark.svg">
     <source media="(max-width: 600px)" srcset="./assets/yeswehack-mobile-light.svg">
     <source media="(prefers-color-scheme: dark)" srcset="./assets/yeswehack-dark.svg">
-    <img width="100%" src="./assets/yeswehack-light.svg" alt="Noobosaurus on YesWeHack as of 27 Dec 2026. 138 reports, 2,435 points, rank 142. Public activity on 154 days in 2026.">
+    <img width="100%" src="./assets/yeswehack-light.svg" alt="Noobosaurus on YesWeHack as of 01 Jan 2027. 138 reports, 2,435 points, rank 142. Public activity on 0 days in 2027.">
   </picture>
 </a>
 
